@@ -31,7 +31,7 @@ class FeedbackSummaryRequest(BaseModel):
     userId: Optional[str] = Field(None, description="사용자 ID")
     feedbacks: List[dict] = Field(
         ...,
-        description="피드백 배열: [{subject, content, important}, ...]"
+        description="피드백 배열: [{subject, content}, ...] - AI가 자동으로 중요도 판단"
     )
     
     class Config:
@@ -41,13 +41,15 @@ class FeedbackSummaryRequest(BaseModel):
                 "feedbacks": [
                     {
                         "subject": "math",
-                        "content": "미적분 개념이 부족합니다. 기본 공식부터 다시 정리하세요.",
-                        "important": True
+                        "content": "미적분 개념이 부족합니다. 특히 체인 룰 적용에서 실수가 많이 보입니다. 기본 공식부터 다시 정리하고, 문제집 3단원 예제 5-10번을 반복 풀이해보세요."
                     },
                     {
                         "subject": "english",
-                        "content": "어휘력이 많이 향상되었습니다.",
-                        "important": False
+                        "content": "어휘력이 지난주에 비해 많이 향상되었습니다. 특히 동의어/반의어 문제에서 정답률이 70%에서 85%로 상승했어요. 이 속도를 유지하면 목표 달성 가능합니다."
+                    },
+                    {
+                        "subject": "korean",
+                        "content": "독서 지문 구조 파악이 약합니다. 문제-해결 구조, 비교-대조 구조를 중심으로 지문 분석 연습이 필요합니다."
                     }
                 ]
             }

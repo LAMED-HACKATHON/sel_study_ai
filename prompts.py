@@ -97,10 +97,8 @@ def build_chat_prompt(role: str, subject: Optional[str], message: str) -> str:
 def build_feedback_summary_prompt(feedbacks: List[dict]) -> str:
     """피드백 요약 프롬프트 생성"""
     feedbacks_text = "\n\n".join([
-        f"[과목: {fb.get('subject', '미지정')}] "
-        f"{'⭐중요⭐ ' if fb.get('important') else ''}"
-        f"{fb.get('content', '')}"
-        for fb in feedbacks
+        f"[피드백 {i+1} - 과목: {fb.get('subject', '미지정')}]\n{fb.get('content', '')}"
+        for i, fb in enumerate(feedbacks)
     ])
     
     return f"""당신은 수능 학습 코칭 전문 AI입니다.
@@ -111,16 +109,29 @@ def build_feedback_summary_prompt(feedbacks: List[dict]) -> str:
 
 # 요약 작성 지침
 1. **전체 요약**: 핵심 내용을 2-3문장으로 간결하게 정리
-2. **하이라이트**: 중요 표시(⭐)된 내용과 핵심 포인트 3-5개 추출
+
+2. **하이라이트** (핵심 포인트 3-5개 추출):
+   - 각 피드백의 내용을 분석하여 학습에서 가장 중요한 포인트를 자동으로 식별
+   - 다음 기준으로 중요도 판단:
+     * 개념 이해 부족이나 오개념 지적
+     * 반복되는 실수 패턴
+     * 즉시 개선이 필요한 약점
+     * 구체적인 수치나 예시가 포함된 피드백
+     * 학습 전략이나 방법론 제시
+   - 긍정적 피드백보다 개선이 필요한 부분에 우선순위
+
 3. **실천 항목**: 멘티가 즉시 실천할 수 있는 구체적 행동 3개 제시
+   - 하이라이트에서 식별된 중요 포인트 기반
+   - 구체적이고 실행 가능한 행동으로 표현
 
 # 출력 형식
 ## 전체 요약
 (2-3문장)
 
 ## 하이라이트
-- (핵심 포인트 1)
-- (핵심 포인트 2)
+- (AI가 판단한 가장 중요한 포인트 1)
+- (AI가 판단한 가장 중요한 포인트 2)
+- (AI가 판단한 가장 중요한 포인트 3)
 - ...
 
 ## 실천 항목

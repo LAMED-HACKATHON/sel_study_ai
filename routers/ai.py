@@ -4,14 +4,14 @@ AI 관련 API 엔드포인트
 import logging
 from fastapi import APIRouter, HTTPException
 
-from models import (
+from schemas import (
     ChatRequest, ChatResponse,
     FeedbackSummaryRequest, FeedbackSummaryResponse,
     PlannerGenerateRequest, PlannerGenerateResponse
 )
-from services.gemini import generate_response, get_model_name
+from services import generate_response, get_model_name
 from prompts import build_chat_prompt, build_feedback_summary_prompt, build_planner_prompt
-from utils.parsers import parse_feedback_summary, parse_planner
+from utils import parse_feedback_summary, parse_planner
 
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
